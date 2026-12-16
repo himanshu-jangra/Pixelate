@@ -299,7 +299,7 @@
     const btn = document.getElementById('copyCloneBtn');
     if (!btn) return;
     btn.addEventListener('click', async () => {
-      const text = 'git clone <your-github-repo-url>';
+      const text = 'git clone <https://github.com/himanshu-jangra/Pixelate.git>';
       try {
         await navigator.clipboard.writeText(text);
         btn.textContent = 'Copied!';
