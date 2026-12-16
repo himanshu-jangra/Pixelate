@@ -1,0 +1,186 @@
+/* --- Core Masking Styles --- */
+.pixelate-wrapper {
+  display: inline !important;
+  border-radius: 3px !important;
+}
+
+.pixelate-blurred {
+  filter: blur(var(--pixelate-blur-intensity, 8px)) !important;
+  transition: filter 0.16s cubic-bezier(0.2, 0, 0, 1) !important;
+}
+
+.pixelate-solid,
+.pixelate-solid * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+.pixelate-solid {
+  background-color: var(--pixelate-solid-color, #0f172a) !important;
+  border-radius: 4px !important;
+  transition: background-color 0.16s ease !important;
+}
+
+.pixelate-solid img,
+.pixelate-solid svg,
+.pixelate-solid video,
+.pixelate-solid canvas {
+  opacity: 0 !important;
+}
+
+/* --- Area Box Styles --- */
+.pixelate-area-blur-box {
+  position: absolute !important;
+  z-index: 2147483645 !important;
+  pointer-events: none !important;
+  border-radius: 6px !important;
+  transition: backdrop-filter 0.16s ease, background-color 0.16s ease !important;
+}
+
+.pixelate-area-blur-box.type-blur {
+  backdrop-filter: blur(var(--pixelate-blur-intensity, 8px)) !important;
+  -webkit-backdrop-filter: blur(var(--pixelate-blur-intensity, 8px)) !important;
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+.pixelate-area-blur-box.type-solid {
+  background-color: var(--pixelate-solid-color, #0f172a) !important;
+}
+
+.pixelate-area-blur-box.type-scramble {
+  backdrop-filter: blur(var(--pixelate-blur-intensity, 8px)) !important;
+  -webkit-backdrop-filter: blur(var(--pixelate-blur-intensity, 8px)) !important;
+  background-color: rgba(15, 23, 42, 0.22) !important;
+}
+
+/* --- UI Feedback and Overlays --- */
+.pixelate-hover-target {
+  outline: 2px solid #22b4ff !important;
+  outline-offset: 2px !important;
+  cursor: pointer !important;
+  box-shadow: 0 0 0 4px rgba(34, 180, 255, 0.25) !important;
+  border-radius: 4px !important;
+}
+
+.pixelate-hover-target.pixelate-hover-remove {
+  outline-color: #fa5252 !important;
+  box-shadow: 0 0 0 4px rgba(250, 82, 82, 0.25) !important;
+}
+
+.pixelate-hover-group {
+  outline: 2px dashed rgba(34, 180, 255, 0.8) !important;
+  outline-offset: 1px !important;
+  background-color: rgba(34, 180, 255, 0.08) !important;
+  border-radius: 4px !important;
+}
+
+body.pixelate-select-mode-active,
+body.pixelate-select-mode-active * {
+  cursor: crosshair !important;
+}
+
+#pixelate-area-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483646 !important;
+  cursor: crosshair !important;
+  background: rgba(15, 23, 42, 0.12) !important;
+}
+
+#pixelate-selection-box {
+  position: fixed !important;
+  border: 2px dashed #22b4ff !important;
+  background-color: rgba(34, 180, 255, 0.18) !important;
+  border-radius: 6px !important;
+  pointer-events: none !important;
+  box-shadow: 0 4px 20px rgba(34, 180, 255, 0.2) !important;
+}
+
+/* --- Floating Mode HUD --- */
+#pixelate-hud {
+  all: initial;
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 14px 10px 16px !important;
+  background: rgba(26, 27, 30, 0.94) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  animation: pixelateHudIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+
+#pixelate-hud .pixelate-hud-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #22b4ff !important;
+  flex-shrink: 0 !important;
+}
+
+#pixelate-hud .pixelate-hud-btn {
+  all: initial;
+  cursor: pointer !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: #22b4ff !important;
+  color: #0b1117 !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  transition: opacity 0.15s ease, transform 0.15s ease !important;
+}
+
+#pixelate-hud .pixelate-hud-btn:hover {
+  opacity: 0.9 !important;
+}
+
+#pixelate-hud .pixelate-hud-mode-btn {
+  all: initial;
+  cursor: pointer !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  font-family: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.15s ease !important;
+}
+
+#pixelate-hud .pixelate-hud-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+#pixelate-hud .pixelate-hud-mode-btn.active {
+  background: rgba(34, 180, 255, 0.24) !important;
+  border-color: #22b4ff !important;
+  color: #7dd3fc !important;
+}
+
+@keyframes pixelateHudIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

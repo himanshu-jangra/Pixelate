@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pixelate - Change Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="changelog.css">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <div>
+                <a href="../options/options.html" class="back-link">
+                    <span class="material-symbols-rounded">arrow_back</span>Back to Settings
+                </a>
+                <h1>Change Log</h1>
+                <p>New features and improvements for the Pixelate extension.</p>
+            </div>
+            <button id="themeToggle" class="theme-btn" title="Toggle Theme" aria-label="Toggle Theme">
+                <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
+            </button>
+        </header>
+
+        <main>
+            <section class="version-section">
+                <h2>Version 0.7 <span class="release-date latest-pill">Latest</span></h2>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Global Cross-Tab Protection</span>Enable Pixelate once to protect all open tabs, tab switches, iframes, and newly loaded pages automatically—with one-click per-site pause exceptions.</div></div>
+                <div class="change-item improved"><div class="change-icon"><span class="material-symbols-rounded">arrow_upward</span></div><div class="change-text"><span class="change-title">Instant Load &amp; High-Performance Engine</span>Content script now runs at <code>document_start</code> with batched DOM scanning, Shadow DOM support, SPA navigation sync, and zero-copy <code>WeakMap</code> text scrambling.</div></div>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">CRM Smart Scan Filters</span>Added Currency / Deal amount detection alongside improved Email, Phone, and ID/Number filters with global toggle chips.</div></div>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Same-Class Bulk Masking</span>Choose <strong>All With Same Class</strong> in the Select Target dropdown (or right-click → <em>Pixelate All With Same Class</em>) to blur every matching CRM column, card, or dynamic row sharing that class.</div></div>
+                <div class="change-item fixed"><div class="change-icon"><span class="material-symbols-rounded">bug_report</span></div><div class="change-text"><span class="change-title">Multi-Select HUD &amp; Reliable Area Removal</span>Select multiple elements continuously with an on-screen HUD and Escape-to-cancel, plus fixed right-click removal on drawn Area Blur boxes and theme icon consistency.</div></div>
+                <div class="change-item ui"><div class="change-icon"><span class="material-symbols-rounded">palette</span></div><div class="change-text"><span class="change-title">Polished UI, Animations &amp; Toolbar Badge</span>Refined popup and options layouts with smooth transitions, color swatches, and a live extension toolbar status badge (<code>ON</code> / <code>SITE</code> / <code>OFF</code>).</div></div>
+            </section>
+
+            <section class="version-section">
+                <h2>Version 0.0.6</h2>
+                <div class="change-item ui"><div class="change-icon"><span class="material-symbols-rounded">palette</span></div><div class="change-text"><span class="change-title">Complete Visual Overhaul</span>Redesigned the entire extension UI (Popup, Options, Change Log) with a modern, clean Material 3 "Expressive" style.</div></div>
+                <div class="change-item ui"><div class="change-icon"><span class="material-symbols-rounded">palette</span></div><div class="change-text"><span class="change-title">New Fonts and Icons</span>Replaced all custom icons with high-quality Material Symbols from Google Fonts for a consistent and professional look.</div></div>
+            </section>
+
+            <section class="version-section">
+                <h2>Version 0.0.5</h2>
+                <div class="change-item improved"><div class="change-icon"><span class="material-symbols-rounded">arrow_upward</span></div><div class="change-text"><span class="change-title">Consistent Blurring</span>The extension now uses a MutationObserver to find and mask content that loads late or appears as you scroll.</div></div>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Remove Blur via Right-Click</span>Added a "Remove Blur on This Element" option to the context menu for a reliable way to un-blur content.</div></div>
+                <div class="change-item fixed"><div class="change-icon"><span class="material-symbols-rounded">bug_report</span></div><div class="change-text"><span class="change-title">Right-Click Functionality</span>The "Pixelate This Element" option now correctly enables the extension on a page if it was previously disabled.</div></div>
+            </section>
+
+            <section class="version-section">
+                <h2>Version 0.0.4</h2>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Dark/Light Mode</span>Added a theme toggle for the popup and options page, with settings synced across devices.</div></div>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Right-Click to Add</span>Added the "Pixelate This Element" option to the context menu for quick masking.</div></div>
+            </section>
+
+            <section class="version-section">
+                <h2>Version 0.0.3</h2>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Variable Masking Types</span>Introduced Gaussian Blur, Solid Color, and Scramble Text masking options.</div></div>
+                <div class="change-item fixed"><div class="change-icon"><span class="material-symbols-rounded">bug_report</span></div><div class="change-text"><span class="change-title">Real-time Updates</span>Fixed bugs where the intensity slider and color picker did not update the effects in real-time.</div></div>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Feedback Buttons</span>Added "Request a Feature" and "Report a Bug" links to the options page.</div></div>
+            </section>
+
+            <section class="version-section">
+                <h2>Version 0.0.2</h2>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Core Masking Tools</span>Implemented the main tools: Select Element and Blur Area.</div></div>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Persistent Blurring</span>The extension now remembers your blurred elements and areas when you reload or revisit a page.</div></div>
+            </section>
+
+            <section class="version-section">
+                <h2>Version 0.0.1</h2>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Project Foundation</span>Initial project structure created based on the master plan, using Manifest V3.</div></div>
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">Basic Functionality</span>Implemented the first version of Smart Scan and a simple popup toggle.</div></div>
+            </section>
+        </main>
+
+        <footer class="legend-section">
+            <h2>Icon Legend</h2>
+            <div class="legend-grid">
+                <div class="change-item new"><div class="change-icon"><span class="material-symbols-rounded">star</span></div><div class="change-text"><span class="change-title">New Feature</span></div></div>
+                <div class="change-item improved"><div class="change-icon"><span class="material-symbols-rounded">arrow_upward</span></div><div class="change-text"><span class="change-title">Improvement</span></div></div>
+                <div class="change-item fixed"><div class="change-icon"><span class="material-symbols-rounded">bug_report</span></div><div class="change-text"><span class="change-title">Bug Fix</span></div></div>
+                <div class="change-item ui"><div class="change-icon"><span class="material-symbols-rounded">palette</span></div><div class="change-text"><span class="change-title">UI/UX Change</span></div></div>
+            </div>
+        </footer>
+    </div>
+    <script src="../options/options.js"></script>
+</body>
+</html>

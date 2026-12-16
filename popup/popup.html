@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pixelate Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <img src="../icons/icon48.png" alt="Pixelate Logo" class="logo">
+                <div class="brand-text">
+                    <h1>Pixelate</h1>
+                    <span class="version-pill">v0.7</span>
+                </div>
+            </div>
+            <button id="themeToggle" class="theme-btn" title="Toggle Theme" aria-label="Toggle Theme">
+                <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
+            </button>
+        </header>
+
+        <!-- Hero Protection Card -->
+        <section class="hero-card" id="heroCard">
+            <div class="hero-top">
+                <div class="status-info">
+                    <div class="status-title-row">
+                        <span class="status-dot" id="statusDot"></span>
+                        <span class="status-title" id="statusTitle">Protection Off</span>
+                    </div>
+                    <span class="status-subtitle" id="statusSubtitle">Enable to mask sensitive data</span>
+                </div>
+                <label class="switch" aria-label="Toggle Protection">
+                    <input type="checkbox" id="mainToggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="scope-switch" role="tablist" aria-label="Protection Scope">
+                <div class="scope-indicator" id="scopeIndicator"></div>
+                <button type="button" class="scope-btn active" id="scopeGlobalBtn" data-scope="global" role="tab">
+                    <span class="material-symbols-rounded">public</span>
+                    <span>All Tabs</span>
+                </button>
+                <button type="button" class="scope-btn" id="scopeSiteBtn" data-scope="site" role="tab">
+                    <span class="material-symbols-rounded">language</span>
+                    <span>This Site</span>
+                </button>
+            </div>
+
+            <button type="button" class="exclude-banner" id="excludeSiteBtn" style="display: none;">
+                <span class="material-symbols-rounded" id="excludeIcon">pause_circle</span>
+                <span id="excludeLabel">Pause on this site</span>
+            </button>
+        </section>
+
+        <!-- Interactive Controls -->
+        <div class="controls-wrapper" id="controlsWrapper">
+            <div class="action-grid">
+                <button type="button" id="smart-scan-btn" class="grid-btn" title="Re-scan current page">
+                    <span class="material-symbols-rounded">auto_awesome</span>
+                    <span>Smart Scan</span>
+                </button>
+                <button type="button" id="select-element-btn" class="grid-btn" title="Click elements on page to blur">
+                    <span class="material-symbols-rounded">ads_click</span>
+                    <span>Select Element</span>
+                </button>
+                <button type="button" id="area-blur-btn" class="grid-btn" title="Draw a custom blur region">
+                    <span class="material-symbols-rounded">photo_frame</span>
+                    <span>Blur Area</span>
+                </button>
+                <button type="button" id="clear-blur-btn" class="grid-btn danger-hover" title="Clear manual elements & areas on this site">
+                    <span class="material-symbols-rounded">layers_clear</span>
+                    <span>Clear Custom</span>
+                </button>
+            </div>
+
+            <div class="select-mode-row">
+                <label for="selectTargetMode">
+                    <span class="material-symbols-rounded">select_all</span>
+                    <span>Select Target</span>
+                </label>
+                <select id="selectTargetMode" class="compact-select">
+                    <option value="single">Single Element</option>
+                    <option value="class">All With Same Class</option>
+                </select>
+            </div>
+
+            <!-- Masking Style -->
+            <div class="section-card">
+                <div class="section-header">
+                    <label>Masking Style</label>
+                </div>
+                <div class="style-segmented" id="styleSegmented">
+                    <button type="button" class="style-btn active" data-type="blur">
+                        <span class="material-symbols-rounded">blur_on</span>
+                        <span>Blur</span>
+                    </button>
+                    <button type="button" class="style-btn" data-type="solid">
+                        <span class="material-symbols-rounded">rectangle</span>
+                        <span>Solid</span>
+                    </button>
+                    <button type="button" class="style-btn" data-type="scramble">
+                        <span class="material-symbols-rounded">password</span>
+                        <span>Scramble</span>
+                    </button>
+                </div>
+
+                <div class="style-option" id="intensityGroup">
+                    <div class="option-row">
+                        <label for="blurIntensitySlider">Blur Intensity</label>
+                        <span class="value-badge" id="intensityValue">8px</span>
+                    </div>
+                    <input type="range" id="blurIntensitySlider" min="2" max="30" value="8">
+                </div>
+
+                <div class="style-option" id="colorGroup" style="display: none;">
+                    <div class="option-row">
+                        <label for="solidColorPicker">Redaction Color</label>
+                        <span class="value-badge mono" id="colorHexValue">#0F172A</span>
+                    </div>
+                    <div class="color-controls">
+                        <input type="color" id="solidColorPicker" value="#0F172A">
+                        <div class="swatch-row">
+                            <button type="button" class="swatch" data-color="#0F172A" style="background:#0F172A" title="Slate"></button>
+                            <button type="button" class="swatch" data-color="#000000" style="background:#000000" title="Black"></button>
+                            <button type="button" class="swatch" data-color="#1E293B" style="background:#1E293B" title="Charcoal"></button>
+                            <button type="button" class="swatch" data-color="#0284C7" style="background:#0284C7" title="Ocean"></button>
+                            <button type="button" class="swatch" data-color="#E11D48" style="background:#E11D48" title="Crimson"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auto-Mask Smart Filters -->
+            <div class="section-card">
+                <div class="section-header">
+                    <label for="smartScanToggle">Auto-Mask Dynamic Data</label>
+                    <label class="switch mini" aria-label="Auto-Mask Dynamic Data">
+                        <input type="checkbox" id="smartScanToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="filter-chips" id="filterChips">
+                    <button type="button" class="chip active" data-pattern="email">Emails</button>
+                    <button type="button" class="chip active" data-pattern="phone">Phones</button>
+                    <button type="button" class="chip active" data-pattern="currency">Currency</button>
+                    <button type="button" class="chip active" data-pattern="number">IDs / Numbers</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <a href="#" id="options-link" class="manage-btn">
+                <span class="material-symbols-rounded">settings</span>
+                <span>Manage All Sites</span>
+                <span class="rules-pill" id="rulesCountPill" style="display: none;">0</span>
+            </a>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
